@@ -1,0 +1,98 @@
+### Creation wallet
+POST http://localhost:8080/api/wallets
+Content-Type: application/json
+
+{
+  "phoneNumber": "+221779998877",
+  "email": "testclient@gmail.com",
+  "initialBalance": 25000,
+  "code": "WLT-TEST001",
+  "currency": "XOF"
+}
+
+### Liste wallets
+GET http://localhost:8080/api/wallets?page=0&size=10
+
+### Consultation wallet
+GET http://localhost:8080/api/wallets/+221779998877
+
+### Balance
+GET http://localhost:8080/api/wallets/+221779998877/balance
+
+### Depot
+POST http://localhost:8080/api/wallets/1/deposit
+Content-Type: application/json
+
+{
+  "amount": 50000,
+  "paymentMethod": "CREDIT_CARD"
+}
+
+### Retrait
+POST http://localhost:8080/api/wallets/withdraw
+Content-Type: application/json
+
+{
+  "phoneNumber": "+221779998877",
+  "amount": 10000
+}
+
+### Creation receiver transfer
+POST http://localhost:8080/api/wallets
+Content-Type: application/json
+
+{
+  "phoneNumber": "+221770000002",
+  "email": "receiver@gmail.com",
+  "initialBalance": 15000,
+  "code": "WLT-0002",
+  "currency": "XOF"
+}
+
+### Transfert
+POST http://localhost:8080/api/wallets/transfer
+Content-Type: application/json
+
+{
+  "senderPhone": "+221779998877",
+  "receiverPhone": "+221770000002",
+  "amount": 2000
+}
+
+### Paiement du mois courant
+POST http://localhost:8080/api/wallets/pay
+Content-Type: application/json
+
+{
+  "phoneNumber": "+221779998877",
+  "serviceName": "ISM",
+  "amount": 5000
+}
+
+### Paiement de plusieurs factures
+POST http://localhost:8080/api/wallets/pay-factures
+Content-Type: application/json
+
+{
+  "phoneNumber": "+221779998877",
+  "serviceName": "ISM",
+  "factureReferences": [
+    "FAC-ISM-TEST001-2",
+    "FAC-ISM-TEST001-3"
+  ]
+}
+
+### Historique
+GET http://localhost:8080/api/wallets/+221779998877/transactions
+
+### Seed wallets et transactions
+POST http://localhost:8080/api/wallets/seed?numWallets=3&eventsPerWallet=5
+
+### Consultation des factures
+GET http://localhost:8081/api/factures/WLT-TEST001/current
+
+### Consultation des factures filtre fournisseur
+GET http://localhost:8081/api/factures/WLT-TEST001/current?unite=WOYAFAL
+
+### Consultation par periode
+GET http://localhost:8081/api/factures/WLT-TEST001/periode?debut=2026-01-01&fin=2026-12-31

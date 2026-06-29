@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.mvn/wrapper/maven-wrapper.jar
+*.log
+
+### H2 local files
+*.mv.db
+*.trace.db
